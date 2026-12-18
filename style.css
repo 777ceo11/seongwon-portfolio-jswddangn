@@ -1,0 +1,143 @@
+/* 색은 포트폴리오 PDF에서 가져왔습니다. */
+:root {
+  --indigo: #1c00a6;
+  --peach: #ffd2a8;
+  --peach-deep: #ffc08a;
+  --sky: #bcd8f3;
+  --paper: #fafafa;
+  --ink: #000;
+  --strip-h: 84px;
+  --per-view: 1;
+  --rail-min: 290px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ink); color: var(--ink);
+  font: 400 15px/1.55 "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+img { display: block; width: 100%; height: auto; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { opacity: .35; cursor: default; }
+:focus-visible { outline: 3px solid var(--peach-deep); outline-offset: -3px; }
+
+/* 슬라이드가 창 높이에 딱 맞도록 폭을 계산하고, 남는 폭은 모두 왼쪽 메뉴가 씁니다. */
+.page { container-type: inline-size; }
+.layout {
+  --stage-w: min((100svh - var(--strip-h)) * 16 / 9 * var(--per-view), 100cqw - var(--rail-min));
+  display: grid;
+  grid-template-columns: minmax(var(--rail-min), 1fr) var(--stage-w);
+}
+
+/* 왼쪽 메뉴 */
+.rail {
+  position: sticky; top: 0; height: 100svh; overflow-y: auto; scrollbar-width: none;
+  background: var(--indigo); color: #fff;
+  padding: clamp(18px, 3.2svh, 36px) clamp(20px, 2cqw, 36px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: clamp(12px, 2.4svh, 28px);
+}
+.rail h1 { font-size: clamp(34px, 5.6svh, 60px); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
+.role { font-size: clamp(15px, 2.1svh, 20px); font-weight: 600; margin-top: 4px; }
+.motto { font-size: clamp(13px, 1.7svh, 16px); margin-top: clamp(4px, 1svh, 10px); color: #d9d4ff; }
+.email { font-size: clamp(14px, 1.8svh, 17px); font-weight: 600; margin-top: clamp(4px, 1svh, 10px); }
+.email a { text-decoration: underline; text-underline-offset: 4px; }
+.rail h2 { font-size: clamp(13px, 1.7svh, 16px); font-weight: 700; color: var(--peach-deep); margin-bottom: clamp(2px, .8svh, 8px); }
+.chapters button {
+  display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left;
+  font-size: clamp(14px, 2svh, 18px); font-weight: 600; line-height: 1.3; padding: clamp(3px, .65svh, 7px) 0;
+}
+.chapters button span { font-weight: 400; color: #d9d4ff; font-variant-numeric: tabular-nums; }
+.chapters button[aria-current="true"] { color: var(--peach-deep); }
+.made { font-size: clamp(12px, 1.45svh, 14px); line-height: 1.45; color: #d9d4ff; margin-bottom: clamp(5px, 1.1svh, 12px); }
+.index dl { display: grid; grid-template-columns: auto 1fr; gap: clamp(4px, .9svh, 10px) 14px; font-size: clamp(13px, 1.65svh, 15.5px); line-height: 1.5; }
+.index dt { font-weight: 700; }
+.index dt a[aria-current="true"] { color: var(--peach-deep); }
+.index dd { color: #d9d4ff; display: flex; flex-wrap: wrap; gap: 0 12px; }
+.links { display: flex; gap: 20px; font-size: clamp(13px, 1.7svh, 16px); font-weight: 600; }
+.links a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 포트폴리오 */
+.slides { display: grid; grid-template-columns: repeat(var(--per-view), 1fr); background: var(--paper); cursor: pointer; user-select: none; touch-action: pan-y pinch-zoom; }
+.slides .second { display: none; }
+.strip {
+  min-height: var(--strip-h); background: var(--ink); color: #fff;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 8px 18px;
+}
+.pager { display: flex; align-items: center; gap: 4px; }
+.strip button:not(.thumb) { min-height: 44px; padding: 0 8px; white-space: nowrap; }
+output { display: inline-block; min-width: 66px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.thumbs { display: grid; grid-template-columns: repeat(12, minmax(0, 112px)); justify-content: space-between; gap: 6px; }
+.thumb { opacity: .55; }
+.thumb[aria-current="true"] { opacity: 1; outline: 3px solid var(--peach-deep); outline-offset: 0; }
+.thumb:focus-visible { opacity: 1; outline: 3px solid #fff; outline-offset: 0; }
+
+/* 서비스 */
+.group { --cols: 4; }
+.group.three { --cols: 3; }
+.group > h2 { font-size: clamp(26px, 2.6cqw, 44px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; padding: 26px 20px 16px; }
+.cards { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.card { display: block; padding-bottom: 28px; scroll-margin-top: 100px; }
+.card img { aspect-ratio: 16 / 10; object-fit: cover; }
+.card h3 { font-size: 18px; font-weight: 700; line-height: 1.35; padding: 14px 20px 4px; }
+.card p { padding: 0 20px; }
+.wip { display: inline-block; padding: 2px 8px; background: var(--indigo); color: #fff; font-size: 13px; font-weight: 600; vertical-align: 2px; }
+.three .card h3 { font-size: 21px; }
+.three .card p { font-size: 16px; }
+.peach { background: var(--peach); }
+.sky { background: var(--sky); }
+.paper { background: var(--paper); }
+.black { background: var(--ink); color: #fff; }
+.paper :focus-visible, .peach :focus-visible, .sky :focus-visible { outline-color: var(--indigo); }
+
+/* 크게 보기 */
+dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ink); color: #fff; overflow: hidden; }
+dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+dialog img { width: 100%; height: 100%; min-height: 0; object-fit: contain; cursor: pointer; }
+.viewer-bar { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.viewer-bar button { min-height: 44px; padding: 0 14px; }
+
+@media (hover: hover) {
+  .rail a:hover, .chapters button:hover { color: var(--peach-deep); }
+  a.card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .strip button:not(:disabled):hover, .viewer-bar button:not(:disabled):hover { color: var(--peach-deep); }
+  .thumb:hover { opacity: 1; }
+}
+
+/* 울트라와이드: 두 쪽을 나란히 */
+@media (min-width: 1500px) and (min-aspect-ratio: 23/10) {
+  :root { --per-view: 2; --rail-min: 380px; }
+  .slides .second { display: block; }
+}
+
+/* 작거나 세로로 긴 창: 메뉴 폭이 좁아 줄이 늘어나므로 글자와 간격을 줄입니다. */
+@media (min-width: 900px) and (max-aspect-ratio: 17/10), (min-width: 900px) and (max-width: 1340px) {
+  .rail { padding-block: 16px; gap: 10px; }
+  .rail h1 { font-size: 34px; }
+  .motto, .made { font-size: 13px; }
+  .chapters button { font-size: 14.5px; padding: 2px 0; }
+  .index dl { font-size: 13px; gap: 3px 10px; line-height: 1.4; }
+}
+
+/* 태블릿과 휴대폰 */
+@media (max-width: 899px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; height: auto; padding: 24px 20px; gap: 20px; }
+  .rail h1 { font-size: 40px; }
+  .role { font-size: 17px; } .motto, .email { font-size: 15px; }
+  .links { font-size: 15px; }
+  .chapters, .index dl { display: none; } /* 좁은 화면에서는 썸네일과 카드가 메뉴를 대신합니다. */
+  .rail h2 { font-size: 15px; }
+  .made { font-size: 13px; margin-bottom: 0; }
+  .strip { grid-template-columns: 1fr auto; padding: 8px 12px 12px; gap: 8px; }
+  .thumbs { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .group, .group.three { --cols: 2; }
+  .three .card:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 559px) {
+  .group, .group.three { --cols: 1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

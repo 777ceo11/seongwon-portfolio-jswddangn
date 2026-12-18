@@ -1,0 +1,11 @@
+{
+  "name": "seongwon-portfolio-jswddangn",
+  "version": "1.0.0",
+  "description": "정성원 포트폴리오 (당근 지원용)",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  },
+  "private": true,
+  "type": "module"
+}
